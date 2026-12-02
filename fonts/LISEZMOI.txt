@@ -1,0 +1,9 @@
+Polices du site (déclarées dans css/polices.css)
+
+Anton, Bebas Neue, Oswald, Rye, Rubik Dirt — téléchargées depuis Google Fonts le 02.12.2026.
+Toutes sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+utilisation, copie et hébergement libres, y compris sur un site web.
+
+Seuls les caractères latins (français, accents d'Europe) sont gardés.
+rubik-dirt-majuscules.woff2 : réduite aux majuscules (la police complète pèse 300 Ko),
+car elle ne sert qu'aux titres « Good Vibes », écrits en majuscules.

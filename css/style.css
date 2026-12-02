@@ -389,6 +389,173 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 
 /* =========================================================
+   PAGES DE CONTENU (association, membre, partenaires, confidentialité, événement)
+   ========================================================= */
+.page { padding-block: 3rem 4rem; }
+
+.page-head > .title-poster { color: var(--white); }
+.page-head > .brush { margin: .3rem 0 1.8rem 4rem; }
+
+.page-intro {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.page-section { margin-top: 4.5rem; scroll-margin-top: 110px; }
+.page-section > .title-brush { display: inline-block; margin-bottom: 2rem; }
+.page-section > .section-lead { max-width: 46rem; margin: -0.8rem 0 2rem; font-size: 1.1rem; }
+
+/* texte courant sur fond sombre */
+.prose { max-width: 46rem; font-size: 1.08rem; line-height: 1.65; }
+.prose > .title-brush { display: inline-block; margin: 0 0 1.5rem; line-height: 1.1; } /* le trait suit la largeur du titre */
+.prose > * + .title-brush { margin-top: 3rem; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1rem; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li + li { margin-top: .35rem; }
+.prose h3 { margin: 2rem 0 .6rem; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .02em; }
+.prose a:not(.btn) { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose a:not(.btn):hover { color: var(--red); }
+.prose strong { color: var(--white); font-weight: 600; }
+
+/* texte à compléter par l'association (à retirer une fois rempli) */
+.a-completer {
+  padding: 0 .2em;
+  background: #f3d34a;
+  color: var(--ink);
+  font-style: normal;
+  outline: 1px dashed var(--ink);
+}
+
+/* grille de cartes en papier */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem 1.6rem;
+}
+
+.card-wrap { filter: drop-shadow(5px 4px 0 rgba(0,0,0,.7)); }
+
+.card {
+  height: 100%;
+  padding: 2rem 1.5rem 1.8rem;
+}
+
+.card h3 {
+  margin: 0 0 .5rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: .02em;
+  line-height: 1.05;
+}
+
+.card p { margin: 0 0 .7rem; }
+.card p:last-child { margin-bottom: 0; }
+.card a:not(.btn) { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+/* icône d'activité sur pastille rouge */
+.card-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: .9rem;
+  padding: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  transform: rotate(-6deg);
+}
+
+/* deux colonnes : texte + encart */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.aside-card { padding: 2.2rem 2rem 2rem; }
+.aside-card > :last-child { margin-bottom: 0; }
+.aside-card .title-rye { margin-bottom: 1rem; }
+.aside-card * + .title-rye { margin-top: 1.2rem; }
+.aside-list { margin: 0; padding-left: 1.2rem; }
+.aside-list li + li { margin-top: .4rem; }
+
+/* étapes numérotées */
+.steps {
+  counter-reset: etape;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.steps li {
+  counter-increment: etape;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: .9rem;
+  align-items: start;
+}
+
+.steps li::before {
+  content: counter(etape);
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  transform: rotate(-6deg);
+}
+
+.steps strong { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; letter-spacing: .02em; }
+
+/* charte « Good Vibes » en grand */
+.charter { padding: 2.5rem 2.2rem; text-align: center; }
+.charter .vibes-title { font-size: clamp(2.6rem, 6vw, 4rem); }
+.charter ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: .02em;
+}
+
+.charter-text { max-width: 40rem; margin: 1.5rem auto 0; }
+
+/* logo ou initiale d'un partenaire */
+.partner-logo {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  margin: -0.5rem 0 1.2rem;
+  background: var(--white);
+}
+
+.partner-logo img { max-width: 80%; max-height: 80px; object-fit: contain; }
+.partner-logo span { font-family: "Anton", var(--font-display); font-size: 3.4rem; color: var(--red); }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; margin-top: 1.5rem; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .page-head > .brush { margin-left: 1.5rem; }
+  .page-section { margin-top: 3.5rem; }
+}
+
+/* =========================================================
    PAGE AGENDA (evenements.php)
    ========================================================= */
 .agenda-page { padding-block: 3rem 4rem; }
@@ -800,6 +967,56 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 
 .event-body p { margin: .2rem 0 0; font-size: .95rem; }
+
+/* le lien du titre couvre toute la carte */
+.event-link { color: inherit; text-decoration: none; }
+.event-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.event-link:hover, .event-link:focus-visible { color: var(--red); }
+.event-link:focus-visible { outline: none; }
+.event-card:has(.event-link:focus-visible) { outline: 3px solid var(--red); outline-offset: 4px; }
+
+/* =========================================================
+   PAGE D'UN ÉVÉNEMENT (evenement.php)
+   ========================================================= */
+.event-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.event-page-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  background: var(--black-2);
+}
+
+.event-page-card { position: relative; padding: 3rem 2.5rem 2.6rem; }
+.event-page-card .event-label { position: static; display: inline-flex; width: auto; margin-bottom: 1.2rem; transform: rotate(-2deg); } /* dans la carte : la découpe en papier déchiré rognerait une étiquette qui dépasse */
+.event-page-card time { display: block; margin-bottom: .4rem; font-size: 1.15rem; font-weight: 500; }
+.event-page-card h1 {
+  margin: 0 0 .3rem;
+  font-family: "Anton", var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  -webkit-mask-image: var(--ink-wear);
+          mask-image: var(--ink-wear);
+}
+.event-page-card .event-type { margin: 0 0 1.4rem; font-size: 1.25rem; color: var(--red); font-weight: 500; }
+.event-page-card .event-description { font-size: 1.08rem; line-height: 1.6; }
+.event-page-card .event-place { margin-top: 1.6rem; padding-top: 1rem; border-top: 1.5px solid rgba(27,26,25,.3); font-size: .98rem; }
+
+.back-link { display: inline-block; margin-bottom: 1.5rem; }
+
+@media (max-width: 860px) {
+  .event-page { grid-template-columns: 1fr; }
+  .event-page-card { padding: 2.6rem 1.5rem 2rem; }
+}
 
 /* =========================================================
    BANDE D'INFOS

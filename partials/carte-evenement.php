@@ -1,7 +1,8 @@
 <?php
 /* Carte d'un événement.
    Attend : $evenement (voir le format dans inc/evenements.php)
-            $avecDescription (facultatif) : true pour afficher le texte de présentation */
+            $avecDescription (facultatif) : true pour afficher le texte de présentation
+   Toute la carte mène à la page de l'événement (le lien du titre s'étend sur la carte). */
 $avecDescription ??= false;
 ?>
 <article class="event-card">
@@ -12,7 +13,7 @@ $avecDescription ??= false;
   <img src="<?= e($evenement['image']) ?>" alt="<?= e($evenement['titre']) ?>" loading="lazy">
   <div class="event-body">
     <time datetime="<?= $evenement['debut']->format('c') ?>"><?= e(quand($evenement)) ?></time>
-    <h3><?= e($evenement['titre']) ?></h3>
+    <h3><a href="evenement.php?id=<?= e($evenement['id']) ?>" class="event-link"><?= e($evenement['titre']) ?></a></h3>
     <?php if ($evenement['type'] !== ''): ?>
       <p><?= e($evenement['type']) ?></p>
     <?php endif; ?>

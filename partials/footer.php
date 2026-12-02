@@ -117,6 +117,7 @@
   <div class="container footer-inner">
     <a href="membre.php">Espace membre</a>
     <a href="partenaires.php">Associations partenaires</a>
+    <a href="confidentialite.php">Mentions légales</a>
   </div>
   <p class="copyright">© <?= date('Y') ?> La Galerie — Genève</p>
 </footer>

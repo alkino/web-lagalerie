@@ -7,7 +7,9 @@ require 'inc/contact.php';
 
 session_start();
 
-$valeurs = ['nom' => '', 'email' => '', 'sujet' => '', 'message' => ''];
+// Le sujet peut être pré-rempli par un lien, ex. contact.php?sujet=Devenir%20bénévole
+$sujetPropose = mb_substr(trim(preg_replace('/[\r\n]+/', ' ', (string) ($_GET['sujet'] ?? ''))), 0, 150);
+$valeurs = ['nom' => '', 'email' => '', 'sujet' => $sujetPropose, 'message' => ''];
 $erreurs = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

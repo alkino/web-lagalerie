@@ -320,6 +320,24 @@ function e(?string $texte): string
     return htmlspecialchars((string) $texte, ENT_QUOTES, 'UTF-8');
 }
 
+/** Adresse complète d'un fichier du site (pour les aperçus de partage), ex. img/a.jpg → https://site/img/a.jpg */
+function url_absolue(string $chemin): string
+{
+    if (preg_match('#^https?://#', $chemin)) return $chemin;
+    $https = ($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off';
+    $dossier = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/\\');
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dossier . '/' . ltrim($chemin, '/');
+}
+
+/** Un événement à venir d'après son identifiant (voir 'id'), ou null s'il n'existe pas ou est passé */
+function evenement_par_id(string $id): ?array
+{
+    foreach (evenements_a_venir() as $e) {
+        if ($e['id'] === $id) return $e;
+    }
+    return null;
+}
+
 /** Texte sur plusieurs lignes → paragraphes HTML (échappés) */
 function paragraphes(string $texte): string
 {

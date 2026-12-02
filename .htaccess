@@ -1,0 +1,7 @@
+# Réglages Apache (hébergement Infomaniak)
+
+# Page affichée pour une adresse qui n'existe pas
+ErrorDocument 404 /404.php
+
+# Pas de liste des fichiers d'un dossier
+Options -Indexes
