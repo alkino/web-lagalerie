@@ -973,6 +973,8 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .event-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .event-link:hover, .event-link:focus-visible { color: var(--red); }
 .event-link:focus-visible { outline: none; }
+/* « Ajouter à mon agenda » : au-dessus du lien étendu de la carte pour rester cliquable */
+.event-ics { position: relative; z-index: 2; display: inline-block; margin-top: .9rem; font-size: .95rem; }
 .event-card:has(.event-link:focus-visible) { outline: 3px solid var(--red); outline-offset: 4px; }
 
 /* =========================================================

@@ -2,7 +2,8 @@
 /* Carte d'un événement.
    Attend : $evenement (voir le format dans inc/evenements.php)
             $avecDescription (facultatif) : true pour afficher le texte de présentation
-   Toute la carte mène à la page de l'événement (le lien du titre s'étend sur la carte). */
+   Toute la carte mène à la page de l'événement (le lien du titre s'étend sur la carte).
+   Avec la description, la carte propose aussi le fichier .ics « Ajouter à mon agenda ». */
 $avecDescription ??= false;
 ?>
 <article class="event-card">
@@ -21,6 +22,9 @@ $avecDescription ??= false;
       <div class="event-description">
         <?= paragraphes($evenement['description']) ?>
       </div>
+    <?php endif; ?>
+    <?php if ($avecDescription): ?>
+      <a href="evenement-ics.php?id=<?= e($evenement['id']) ?>" class="event-ics link-underline dark" download>+ Ajouter à mon agenda</a>
     <?php endif; ?>
   </div>
 </article>

@@ -12,6 +12,9 @@ const AGENDA_CACHE_MINUTES = 15;
 // Jusqu'où on regarde dans le futur (événements répétés compris)
 const AGENDA_HORIZON = '+12 months';
 
+// Adresse du lieu, reprise dans les fichiers .ics « Ajouter à mon agenda » (evenement-ics.php)
+const LIEU_ADRESSE = 'La Galerie, 13 rue de l\'Industrie, 1201 Genève, Suisse';
+
 // Catégories connues : clé = nom du fichier d'icône dans img/icons/ (minuscules, sans accent),
 // valeur = texte affiché dans l'étiquette rouge.
 const CATEGORIES = [

@@ -1,9 +1,10 @@
 <?php
 /* =========================================================
-   Lecture d'un agenda au format iCalendar (.ics)
+   Lecture et écriture au format iCalendar (.ics)
 
    Ce fichier ne connaît rien du site : il transforme le texte d'un .ics
-   en une liste d'occurrences datées (événements répétés compris).
+   en une liste d'occurrences datées (événements répétés compris),
+   et sait écrire un .ics contenant un événement (voir ics_ecrire, en bas).
 
    Format .ics en bref : une ligne par propriété, « NOM;PARAMÈTRES:VALEUR ».
      DTSTART;TZID=Europe/Paris:20261218T203000
@@ -303,4 +304,71 @@ function ics_repeter(DateTimeImmutable $debut, string $regle, DateTimeImmutable 
         }
     }
     return $dates;
+}
+
+/* ---------------------------------------------------------
+   Écriture
+   --------------------------------------------------------- */
+
+/**
+ * Un .ics contenant un seul événement, à ouvrir dans un agenda (Google, Apple, Outlook, Thunderbird…).
+ * $ev : uid, titre, debut, fin (DateTimeImmutable ; fin exclue pour une journée entière),
+ *       journee (bool), et facultatifs : description, lieu, url.
+ */
+function ics_ecrire(array $ev, string $produit): string
+{
+    $utc = new DateTimeZone('UTC');
+    $heure = fn(DateTimeImmutable $d) => $d->setTimezone($utc)->format('Ymd\THis\Z');
+    $jour  = fn(DateTimeImmutable $d) => $d->format('Ymd');
+
+    $lignes = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:' . ics_echapper($produit),
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' . $ev['uid'],
+        'DTSTAMP:' . $heure(new DateTimeImmutable()),
+    ];
+    if ($ev['journee']) {
+        $lignes[] = 'DTSTART;VALUE=DATE:' . $jour($ev['debut']);
+        $lignes[] = 'DTEND;VALUE=DATE:' . $jour(max($ev['fin'], $ev['debut']->modify('+1 day')));
+    } else {
+        $lignes[] = 'DTSTART:' . $heure($ev['debut']);
+        // sans heure de fin connue, on compte deux heures : un agenda affiche mal un événement de durée nulle
+        $lignes[] = 'DTEND:' . $heure($ev['fin'] > $ev['debut'] ? $ev['fin'] : $ev['debut']->modify('+2 hours'));
+    }
+    $lignes[] = 'SUMMARY:' . ics_echapper($ev['titre']);
+    if (($ev['description'] ?? '') !== '') $lignes[] = 'DESCRIPTION:' . ics_echapper($ev['description']);
+    if (($ev['lieu'] ?? '') !== '')        $lignes[] = 'LOCATION:' . ics_echapper($ev['lieu']);
+    if (($ev['url'] ?? '') !== '')         $lignes[] = 'URL:' . $ev['url'];
+    array_push($lignes, 'END:VEVENT', 'END:VCALENDAR');
+
+    return implode("\r\n", array_map('ics_plier', $lignes)) . "\r\n";
+}
+
+/** Échappe un texte pour une valeur .ics (\\ ; , et retours à la ligne) */
+function ics_echapper(string $texte): string
+{
+    $texte = str_replace(["\r\n", "\r"], "\n", $texte);
+    return strtr($texte, ['\\' => '\\\\', ';' => '\\;', ',' => '\\,', "\n" => '\\n']);
+}
+
+/** Coupe une ligne trop longue (75 octets au plus), sans couper un caractère accentué en deux */
+function ics_plier(string $ligne): string
+{
+    $morceaux = [];
+    $courant = '';
+    $max = 75;
+    foreach (mb_str_split($ligne) as $car) {
+        if (strlen($courant) + strlen($car) > $max) {
+            $morceaux[] = $courant;
+            $courant = '';
+            $max = 74; // les lignes suivantes commencent par un espace
+        }
+        $courant .= $car;
+    }
+    $morceaux[] = $courant;
+    return implode("\r\n ", $morceaux);
 }

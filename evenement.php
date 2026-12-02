@@ -51,6 +51,10 @@ require 'partials/head.php';
             La Galerie — 13 rue de l'Industrie, 1201 Genève<br>
             Trams 14 et 18, arrêt Lyon
           </p>
+
+          <p class="cta-row">
+            <a href="evenement-ics.php?id=<?= e($evenement['id']) ?>" class="btn btn-red label-torn" download>Ajouter à mon agenda</a>
+          </p>
         </div>
       </div>
     </article>
