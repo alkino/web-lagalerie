@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 110">
+  <!-- Enveloppe -->
+  <g fill="none" stroke="#a8322a" stroke-width="6" stroke-linejoin="round">
+    <rect x="20" y="34" width="96" height="64" rx="4" fill="#a8322a"/>
+    <path d="M22 37 L68 72 L114 37" stroke="#e3d4c1"/>
+    <path d="M24 95 L56 64 M112 95 L80 64" stroke="#e3d4c1" stroke-width="4"/>
+  </g>
+  <!-- Traits « ça arrive ! » -->
+  <g stroke="#a8322a" stroke-width="5" stroke-linecap="round">
+    <path d="M118 22 L130 8"/>
+    <path d="M124 38 L138 34"/>
+    <path d="M104 18 L106 4"/>
+  </g>
+</svg>

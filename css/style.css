@@ -1,0 +1,1145 @@
+/* =========================================================
+   La Galerie — feuille de style principale
+   ========================================================= */
+
+:root {
+  --black: #1b1a19;
+  --black-2: #242220;
+  --paper: #e3d4c1;
+  --paper-dark: #d6c4ae;
+  --red: #a8322a;
+  --red-dark: #8a261f;
+  --white: #f7f2ea;
+  --ink: #1b1a19;
+
+  --font-display: "Bebas Neue", "Oswald", Impact, sans-serif;
+  --font-body: "Oswald", "Arial Narrow", sans-serif;
+  --font-western: "Rye", Georgia, serif;
+  --font-grunge: "Rubik Dirt", "Bebas Neue", sans-serif;
+
+  /* Texture « encre usée » (petits manques de tampon), utilisée en masque sur les grands titres */
+  --ink-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 0 0 0 9.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --container: 1200px;
+  --radius: 2px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+h1, h2, h3 { margin: 0; font-weight: 400; }
+
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Effet papier déchiré ---------- */
+.paper {
+  background-color: var(--paper);
+  color: var(--ink);
+  /* léger grain */
+  background-image:
+    radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,.25) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* hauteurs des dents en px : elles restent fines quelle que soit la hauteur de la section */
+.torn-both {
+  clip-path: polygon(
+    0 8px, 6% 0, 13% 10px, 21% 2px, 29% 12px, 37% 4px, 46% 14px, 54% 2px, 62% 10px,
+    71% 0, 79% 12px, 87% 4px, 94% 12px, 100% 2px,
+    100% calc(100% - 10px), 93% 100%, 86% calc(100% - 12px), 78% calc(100% - 2px),
+    70% calc(100% - 12px), 61% calc(100% - 2px), 53% calc(100% - 10px), 45% 100%,
+    37% calc(100% - 12px), 28% calc(100% - 2px), 20% calc(100% - 10px), 12% 100%,
+    5% calc(100% - 12px), 0 calc(100% - 4px)
+  );
+}
+
+.torn-tag {
+  clip-path: polygon(
+    1% 6%, 12% 0, 30% 5%, 50% 1%, 70% 6%, 88% 0, 100% 8%,
+    98% 50%, 100% 92%, 85% 100%, 65% 94%, 45% 100%, 25% 95%, 8% 100%, 0 92%, 2% 50%
+  );
+}
+
+/* ---------- Boutons & liens ---------- */
+.btn {
+  display: inline-block;
+  padding: .55em 1.1em;
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--font-western);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-red:hover { background: var(--red-dark); transform: rotate(-1deg) scale(1.03); }
+
+/* Étiquette rouge aux bords déchirés.
+   Le fond est dessiné par ::before pour que le contour de focus clavier ne soit pas rogné. */
+.label-torn {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+
+.label-torn::before {
+  content: "";
+  position: absolute;
+  inset: -2px -5px;
+  z-index: -1;
+  background: var(--red);
+  clip-path: polygon(
+    0 12%, 4% 0, 18% 8%, 33% 2%, 50% 9%, 66% 0, 82% 7%, 97% 1%, 100% 15%,
+    98% 45%, 100% 80%, 96% 100%, 80% 92%, 62% 100%, 45% 93%, 27% 100%, 10% 94%, 2% 100%,
+    0 75%, 2% 45%
+  );
+  transition: background-color .2s;
+}
+
+.btn-red.label-torn,
+.btn-red.label-torn:hover { background: none; }
+.btn-red.label-torn:hover::before { background: var(--red-dark); }
+
+.link-underline {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: .02em;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 2px;
+  transition: color .2s;
+}
+
+.link-underline:hover { color: var(--red); }
+.link-underline.dark { color: var(--ink); }
+.link-underline.dark:hover { color: var(--red); }
+
+/* =========================================================
+   EN-TÊTE
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--black);
+  transition: box-shadow .3s;
+}
+
+.site-header.is-scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.6); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 92px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.logo-icon { width: 52px; height: 62px; }
+
+.logo-text {
+  font-family: var(--font-western);
+  font-size: 1.65rem;
+  line-height: .95;
+  letter-spacing: .02em;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.35rem;
+  text-decoration: none;
+  padding-block: .25rem;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s;
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+.nav-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+  position: absolute;
+  left: 8px; right: 8px;
+  height: 3px;
+  background: var(--white);
+  transition: transform .25s, opacity .25s;
+}
+
+.nav-toggle-bar { top: 50%; transform: translateY(-50%); }
+.nav-toggle-bar::before { content: ""; left: 0; right: 0; top: -9px; }
+.nav-toggle-bar::after  { content: ""; left: 0; right: 0; top: 9px; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(9px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after  { transform: translateY(-9px) rotate(-45deg); }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  display: grid;
+  /* Le papier fait 45 % de la largeur, mais sur grand écran il grandit
+     avec la marge de gauche pour garder ~600px utiles au texte. */
+  grid-template-columns: minmax(0, max(45%, calc((100% - var(--container)) / 2 + 600px))) minmax(0, 1fr);
+}
+
+/* La photo est recadrée pour remplir la zone :
+   c'est le bloc de texte qui décide de la hauteur, pas l'image. */
+.hero-image {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-left: 33%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Le papier est dessiné par ::before (papier) et ::after (ombre),
+   avec la même découpe (--tear) : le texte, lui, n'est pas rogné. */
+.hero-card {
+  --tear: polygon(
+    0 0, 96.5% 0, 97% 8%, 96.2% 15%, 97.4% 24%, 96.8% 31%,
+    92.5% 32.5%, 93.2% 41%, 92.6% 50%,
+    95.8% 51.5%, 96.6% 60%, 95.9% 68%,
+    90% 69.5%, 90.8% 80%, 89.9% 90%, 90.6% 100%, 0 100%
+  );
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  color: var(--ink);
+  /* marge droite = partie que la déchirure retire (jusqu'à 12 % de la largeur) + 1,25rem d air */
+  padding: 3rem calc(12% + 1.25rem) 2.5rem max(1.25rem, calc((100vw - var(--container)) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero-card::before,
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--tear);
+}
+
+.hero-card::before {
+  z-index: -1;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,.25) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* ombre sombre décalée, comme un second morceau de papier dessous */
+.hero-card::after {
+  z-index: -2;
+  background: rgba(0,0,0,.7);
+  transform: translate(6px, 5px);
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .2em .8em;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-western);
+  font-size: 1rem;
+  transform: rotate(-2deg);
+}
+
+/* Titre façon affiche tamponnée : police grasse + petites usures d'encre (masque de bruit) */
+.hero h1 {
+  font-family: "Anton", var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.7rem);
+  line-height: 1.14;
+  letter-spacing: .01em;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  text-transform: uppercase;
+  -webkit-mask-image: var(--ink-wear);
+          mask-image: var(--ink-wear);
+}
+
+.hero h1 span { display: block; white-space: nowrap; }
+.hero h1 .indent { padding-left: 1.75em; }
+.hero h1 .indent-2 { padding-left: 1.05em; }
+
+/* coup de pinceau sous « et à partager » */
+.brush {
+  display: block;
+  width: min(68%, 21rem);
+  height: 14px;
+  margin: .3rem 0 1.5rem min(24%, 6.5rem);
+  background: url("../img/brush.svg") center / 100% 100% no-repeat;
+  transform: rotate(-1.5deg);
+}
+
+.hero-text {
+  max-width: 30rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.hero .btn { transform: rotate(-1deg); }
+.hero .btn:hover { transform: rotate(-2deg) scale(1.03); }
+
+/* Message quand l'agenda est vide */
+.events-empty {
+  font-size: 1.25rem;
+  opacity: .8;
+}
+
+/* =========================================================
+   PAGE AGENDA (evenements.php)
+   ========================================================= */
+.agenda-page { padding-block: 3rem 4rem; }
+
+.agenda-page > .title-poster { color: var(--white); }
+.agenda-page > .brush { margin: .3rem 0 2.5rem 4rem; }
+
+/* Calendrier à gauche (reste visible au défilement), liste à droite */
+.agenda-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.agenda-calendar {
+  position: sticky;
+  top: 110px; /* sous l'en-tête collant */
+}
+
+.agenda-more {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+/* ---------- Calendrier ---------- */
+.calendar { padding: 1.6rem 1.2rem 1.4rem; }
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .8rem;
+}
+
+.calendar-head h2 {
+  font-family: "Anton", var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  -webkit-mask-image: var(--ink-wear);
+          mask-image: var(--ink-wear);
+}
+
+.calendar-nav {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.calendar-nav:hover { background: var(--red-dark); }
+.calendar-nav:disabled { opacity: .25; cursor: default; background: var(--ink); }
+
+.calendar-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar-grid th {
+  padding-bottom: .4rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: .6;
+}
+
+.calendar-grid abbr { text-decoration: none; }
+
+.calendar-grid td { padding: 2px; vertical-align: top; }
+
+/* une case du calendrier */
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.calendar-number { font-size: .95rem; line-height: 1.1; }
+
+.calendar-day.is-past { opacity: .4; }
+
+.calendar-day.is-today .calendar-number {
+  padding: 0 .35em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.calendar-day.has-events {
+  cursor: pointer;
+  background: rgba(168, 50, 42, .1);
+  transition: background-color .2s, transform .2s;
+}
+
+.calendar-day.has-events:hover { background: rgba(168, 50, 42, .22); transform: scale(1.06); }
+.calendar-day.is-selected { outline: 2px solid var(--red); outline-offset: -2px; }
+
+/* icônes (blanches) posées sur une pastille rouge */
+.calendar-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+}
+
+.calendar-icons img {
+  width: 17px;
+  height: 17px;
+  padding: 2.5px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.calendar-more {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* ---------- Liste ---------- */
+.agenda-item { scroll-margin-top: 110px; }
+
+/* activités du jour cliqué dans le calendrier */
+.agenda-item.is-target .event-card {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+  animation: agenda-flash 1.2s ease;
+}
+
+@keyframes agenda-flash {
+  0%, 40% { box-shadow: 0 0 0 10px rgba(168, 50, 42, .45); }
+  100%    { box-shadow: 0 0 0 0 rgba(168, 50, 42, 0); }
+}
+
+@media (max-width: 1000px) {
+  .agenda-layout { grid-template-columns: 1fr; }
+  .agenda-calendar { position: static; max-width: 420px; }
+}
+
+/* Cartes en liste : photo à gauche, texte (avec description) à droite.
+   « .events.events-list » pour l'emporter sur la grille 3 colonnes de .events */
+.events.events-list {
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+/* La photo est posée sur la colonne de gauche et recadrée :
+   c'est le texte qui décide de la hauteur, pas l'image (une affiche en portrait ferait une carte immense). */
+.events-list .event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) 1fr;
+  min-height: 240px;
+}
+
+.events-list .event-card > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.events-list .event-label { width: min(38%, 260px); }
+
+.events-list .event-body { grid-column: 2; padding: 1.4rem 1.8rem; }
+
+.event-description {
+  margin-top: .9rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.event-description p { margin: 0 0 .7rem; }
+.event-description p:last-child { margin-bottom: 0; }
+
+@media (max-width: 600px) {
+  .events-list .event-card { grid-template-columns: 1fr; min-height: 0; }
+  .events-list .event-card > img { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .events-list .event-body { grid-column: 1; }
+  .events-list .event-label { width: 75%; }
+  .agenda-page > .brush { margin-left: 1.5rem; }
+}
+
+/* =========================================================
+   PAGE MESSAGE (ex. confirmation newsletter)
+   ========================================================= */
+.message-page {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding-block: 4rem;
+}
+
+/* l'ombre est portée par l'enveloppe extérieure, car la découpe (clip-path) de la carte la couperait */
+.message-wrap {
+  width: min(100%, 720px);
+  filter: drop-shadow(6px 5px 0 rgba(0,0,0,.7));
+}
+
+.message-card {
+  position: relative;
+  padding: 3.5rem 3rem 3rem;
+}
+
+.message-illustration {
+  position: absolute;
+  top: 1.8rem;
+  right: 2rem;
+  width: 120px;
+  transform: rotate(8deg);
+}
+
+.title-poster {
+  font-family: "Anton", var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.14;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  -webkit-mask-image: var(--ink-wear);
+          mask-image: var(--ink-wear);
+}
+
+.message-card .brush { margin-left: 4rem; }
+
+.message-text {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.message-text strong { color: var(--red); font-weight: 600; }
+
+.message-hint {
+  margin: 0 0 1.8rem;
+  font-size: .95rem;
+  opacity: .75;
+}
+
+.message-card .btn { transform: rotate(-1deg); }
+
+/* ---------- Formulaire de contact (contact.php) ---------- */
+.contact-wrap { width: min(100%, 820px); }
+
+.contact-form { display: grid; gap: 1.1rem; margin-top: 1.6rem; }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+
+.field label {
+  display: block;
+  margin-bottom: .3rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.field-optional { text-transform: none; font-size: .9rem; opacity: .6; }
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.field textarea { resize: vertical; min-height: 10rem; }
+
+.field input:focus,
+.field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(168, 50, 42, .2); }
+
+.field [aria-invalid="true"] { border-color: var(--red); }
+
+.field-error { margin: .35rem 0 0; color: var(--red); font-weight: 600; font-size: .95rem; }
+
+.form-alert {
+  margin: 1.2rem 0 0;
+  padding: .8rem 1rem;
+  border-left: 5px solid var(--red);
+  background: rgba(168, 50, 42, .12);
+  font-weight: 600;
+}
+
+.field-note { margin: 0; font-size: .95rem; opacity: .7; }
+
+.contact-form .btn { justify-self: start; font-size: 1.15rem; }
+
+/* piège à robots : hors de l'écran (pas display:none, que certains robots repèrent) */
+.field-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 600px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .message-card { padding: 3rem 1.5rem 2.5rem; }
+  .message-illustration { width: 80px; top: 1.2rem; right: 1rem; }
+  .message-card .brush { margin-left: 1.5rem; }
+}
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+.agenda { padding-block: 3.5rem 4rem; }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.title-brush {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  text-transform: uppercase;
+  padding-bottom: .5rem;
+}
+
+.title-brush::after {
+  content: "";
+  position: absolute;
+  left: 30%; right: -2%; bottom: 0;
+  height: 6px;
+  background: var(--red);
+  border-radius: 50% 10% 40% 20%;
+  transform: rotate(-1deg);
+}
+
+.events {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.event-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.event-card:hover {
+  transform: translateY(-6px) rotate(-.5deg);
+  box-shadow: 0 12px 28px rgba(0,0,0,.5);
+}
+
+.event-card > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: sepia(.25) saturate(.9);
+}
+
+.event-label {
+  position: absolute;
+  top: -.9rem;
+  left: -.6rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 75%;
+  padding: .3rem .8rem;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  text-transform: uppercase;
+}
+
+.event-label .event-icon { width: 28px; height: 28px; }
+
+.event-body { padding: .8rem 1rem 1.1rem; }
+
+.event-body time { font-size: .95rem; }
+
+.event-body h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.event-body p { margin: .2rem 0 0; font-size: .95rem; }
+
+/* =========================================================
+   BANDE D'INFOS
+   ========================================================= */
+.infos {
+  padding-block: 2.5rem;
+  scroll-margin-top: 92px;
+}
+
+.infos-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr .8fr;
+}
+
+.infos-col { padding-inline: 2rem; }
+.infos-col:first-child { padding-left: 0; }
+.infos-col:last-child { padding-right: 0; }
+.infos-col + .infos-col { border-left: 1.5px solid rgba(27,26,25,.5); }
+
+.title-rye {
+  font-family: var(--font-western);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  padding-bottom: .3rem;
+  margin-bottom: .6rem;
+}
+
+.title-rye::after {
+  content: "";
+  position: absolute;
+  left: 25%; right: 30%; bottom: 0;
+  height: 4px;
+  background: var(--red);
+  border-radius: 50% 10% 40% 20%;
+}
+
+.volunteers {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  grid-template-rows: auto auto auto;
+  column-gap: 1rem;
+}
+
+.volunteers .title-rye,
+.volunteers p,
+.volunteers .link-underline { grid-column: 1; }
+
+.volunteers p { margin: 0 0 .8rem; font-size: .98rem; }
+
+.volunteers .link-underline { justify-self: start; }
+
+.megaphone {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  width: 130px;
+  transform: rotate(-8deg);
+}
+
+.practical {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.practical-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .9rem;
+}
+
+.practical-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+}
+
+.practical-list img { flex: none; width: 26px; height: 26px; }
+
+.practical-list address { font-style: normal; }
+
+.follow {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 1.4rem;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-western);
+  text-transform: uppercase;
+}
+
+.follow a { transition: opacity .2s, transform .2s; }
+.follow a:hover { opacity: .75; transform: scale(1.15); }
+.follow img { width: 26px; height: 26px; }
+
+.vibes { text-align: center; }
+
+.vibes-title {
+  margin: 0;
+  font-family: var(--font-grunge);
+  font-size: 2.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.vibes ul {
+  margin: .4rem 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   NEWSLETTER
+   ========================================================= */
+.newsletter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid rgba(247,242,234,.6);
+}
+
+.newsletter h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.newsletter-text p { margin: 0; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 300; }
+
+.newsletter-form {
+  position: relative;
+  flex: 1 1 360px;
+  max-width: 480px;
+}
+
+/* Ligne champ + bouton (structure imposée par le formulaire Infomaniak) */
+.newsletter-form .inf-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.newsletter-form .inf-input { flex: 1; min-width: 0; }
+
+.newsletter-form input[type="email"] {
+  width: 100%;
+  padding: .7em 1em;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.newsletter-form input[type="email"]:focus { outline: none; border-color: var(--red); }
+.newsletter-form input[aria-invalid="true"],
+.newsletter-form .inf-error input { border-color: #e2574c; }
+
+.newsletter-form .btn {
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+/* Messages : le nôtre (vérification avant envoi) et ceux d'Infomaniak (.inf-message, .inf-success) */
+.form-message,
+.newsletter-form .inf-message {
+  display: block;
+  flex-basis: 100%;
+  margin: 0;
+  font-size: .95rem;
+}
+
+.form-message:empty { display: none; }
+.form-message.is-error,
+.newsletter-form .inf-message { color: #f08a80; }
+.form-message.is-success { color: #b7d8a0; }
+
+.newsletter-form .inf-input .inf-message { margin-top: .4rem; }
+
+.newsletter-form .inf-success p {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #b7d8a0;
+}
+
+/* Bulle anti-robot Altcha : sans ça, son texte reprend le blanc du pied de page
+   alors que son fond est blanc → texte invisible. On lui donne les couleurs du site. */
+.newsletter-form altcha-widget {
+  color: var(--ink);
+  font-family: var(--font-body);
+  --altcha-color-base: var(--paper);
+  --altcha-color-text: var(--ink);
+  --altcha-color-border: var(--ink);
+  --altcha-color-border-focus: var(--red);
+  --altcha-color-active: var(--red);
+  --altcha-color-error-text: var(--red-dark);
+  --altcha-border-radius: var(--radius);
+}
+
+/* Mention RGPD d'Infomaniak, en petit et discret */
+.newsletter-form .inf-rgpd {
+  flex-basis: 100%;
+  margin: -.3rem 0 0;
+  font-size: .75rem;
+  line-height: 1.35;
+  opacity: .55;
+}
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.site-footer { padding-block: 2rem 1.5rem; }
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 6rem;
+}
+
+.footer-inner a {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer-inner a:hover { color: var(--red); }
+
+.copyright {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: .85rem;
+  opacity: .5;
+}
+
+/* =========================================================
+   ANIMATIONS D'APPARITION
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1000px) {
+  .infos-grid { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+  .vibes { grid-column: 1 / -1; border-left: 0 !important; padding-inline: 0; }
+  .vibes ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.2rem; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: block; }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    background: var(--black);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+  }
+
+  .main-nav.is-open { max-height: 320px; }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: .5rem 1.25rem 1.25rem;
+  }
+
+  .main-nav a { display: block; padding: .7rem 0; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { margin-left: 0; height: 260px; }
+  .hero-card {
+    grid-row: 2;
+    padding: 2.5rem 1.25rem;
+    --tear: polygon(0 12px, 10% 0, 25% 10px, 40% 0, 60% 14px, 78% 2px, 92% 10px, 100% 0, 100% 100%, 0 100%);
+    margin-top: -1.5rem;
+  }
+
+  .hero-card::after { display: none; }
+
+  .events { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; gap: 2.5rem; }
+
+  .infos-grid { grid-template-columns: 1fr; }
+  .infos-col { padding-inline: 0 !important; }
+  .infos-col + .infos-col { border-left: 0; border-top: 1.5px solid rgba(27,26,25,.4); padding-top: 1.5rem; }
+
+}
+
+/* Tablette portrait : cartes horizontales (photo à gauche, texte à droite) */
+@media (min-width: 600px) and (max-width: 860px) {
+  .events { max-width: none; gap: 2.2rem; }
+
+  /* même principe que la page agenda : la photo recadrée ne décide pas de la hauteur */
+  .event-card {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    align-items: center;
+    min-height: 190px;
+  }
+
+  .event-card > img { position: absolute; top: 0; left: 0; width: 45%; height: 100%; aspect-ratio: auto; }
+
+  .event-card .event-body { grid-column: 2; }
+
+  .event-label { width: 40%; }
+
+  .event-body { padding: 1.2rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .volunteers { grid-template-columns: 1fr; }
+  .megaphone { display: none; }
+  .newsletter-form .inf-submit { flex-basis: 100%; }
+  .newsletter-form .btn { width: 100%; }
+  .footer-inner { flex-direction: column; align-items: center; }
+}
