@@ -122,6 +122,8 @@ $activites = [
         <p>
           Sans bénévoles, pas de Galerie. Que tu aies une soirée par mois ou plus de temps à offrir,
           que tu aies de l'expérience ou pas du tout, il y a une place pour toi.
+          Chez nous, devenir bénévole, c'est devenir membre de l'association&nbsp;: pas de cotisation,
+          juste ton temps et ton énergie.
         </p>
         <ol class="steps">
           <li><div><strong>Écris-nous</strong>Dis-nous qui tu es et ce qui te donne envie, via le formulaire de contact.</div></li>
@@ -155,8 +157,10 @@ $activites = [
           <mark class="a-completer">Elle est dirigée par un comité de [nombre] personnes, élu chaque année par l'assemblée générale des membres.</mark>
         </p>
         <p>
-          Tout le monde peut soutenir l'association en devenant membre&nbsp;: voir
-          <a href="membre.php">l'espace membre</a>. Et si tu représentes une association ou un collectif,
+          Les membres de l'association sont ses bénévoles&nbsp;: il n'y a pas de cotisation, et chaque membre
+          vote à l'assemblée générale. Pour nous rejoindre, voir <a href="#benevoles">devenir bénévole</a>&nbsp;;
+          les membres trouvent leurs outils dans l'<a href="membre.php">espace membre</a>.
+          Et si tu représentes une association ou un collectif,
           découvre nos <a href="partenaires.php">partenaires</a> et propose-nous un projet commun.
         </p>
       </div>

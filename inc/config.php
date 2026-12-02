@@ -6,9 +6,6 @@
 // Fuseau horaire utilisé pour afficher les dates
 date_default_timezone_set('Europe/Zurich');
 
-// Lien public (.ics) de l'agenda
-const AGENDA_ICS_URL = '[LIEN VERS ICS]';
-
 // L'agenda est gardé en cache : une modification dans l'agenda apparaît au plus tard après ce délai
 const AGENDA_CACHE_MINUTES = 15;
 
@@ -24,18 +21,14 @@ const CATEGORIES = [
     'repas'      => 'Repas',
     'lecture'    => 'Lecture',
     'jeux'       => 'Jeux',
+    'comite'     => 'Comité',
 ];
-
-// Formulaire de contact (contact.php)
-const CONTACT_DESTINATAIRE = '[MAIL]';   // qui reçoit les messages
-// Adresse d'envoi.
-// La réponse (« Répondre ») part directement vers le visiteur.
-const CONTACT_EXPEDITEUR   = '[MAIL]';
 
 // Serveur d'envoi Infomaniak (SMTP). L'identifiant et le mot de passe sont dans inc/secrets.php
 // (à créer à partir de inc/secrets.exemple.php). Sans ce fichier, les messages sont seulement
 // gardés dans cache/messages-non-envoyes/ (pratique en local).
-const SMTP_HOTE       = '[SMTP]';
+const SMTP_HOTE       = 'mail.infomaniak.com';
+// Réglages recommandés par Infomaniak : https://www.infomaniak.com/fr/support/faq/2023
 const SMTP_PORT       = 587;
 const SMTP_CHIFFREMENT = 'starttls';   // 'starttls' (port 587, recommandé) ou 'ssl' (port 465)
 if (is_file(__DIR__ . '/secrets.php')) require_once __DIR__ . '/secrets.php';

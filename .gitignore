@@ -1,6 +1,5 @@
 # Réglages réels et mot de passe : propres à chaque installation, jamais dans git.
-# Les modèles à copier sont inc/config.exemple.php et inc/secrets.exemple.php.
-inc/config.php
+# Les modèles à copier sont inc/secrets.exemple.php.
 inc/secrets.php
 
 # Fichiers créés par le site en fonctionnement (agenda en cache, messages non envoyés…)

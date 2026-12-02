@@ -1,10 +1,17 @@
 <?php
-/* Page « Espace membre » : devenir membre (adhésion) et documents de l'association.
+/* Page « Espace membre » : la boîte à outils des personnes déjà membres.
+   À La Galerie, être membre = être bénévole, et il n'y a pas de cotisation.
+   Pour devenir bénévole, c'est la section #benevoles de association.php.
+
+   Cette page est publique (pas de mot de passe) : n'y mettre aucun code, numéro privé
+   ou document interne sensible. Les liens vers les outils internes (planning, groupe…)
+   peuvent y figurer s'ils demandent eux-mêmes une connexion.
    Les passages surlignés en jaune (class="a-completer") sont à vérifier ou compléter. */
 require 'inc/evenements.php';
 
 $titre = 'Espace membre — La Galerie';
-$description = 'Devenez membre de l’association La Galerie à Genève : soutenez le lieu et participez aux décisions.';
+$description = 'Planning, infos pratiques et documents pour les bénévoles de La Galerie.';
+$indexer = false; // page pratique pour les membres, inutile dans les moteurs de recherche
 require 'partials/head.php';
 ?>
 <body>
@@ -15,74 +22,99 @@ require 'partials/head.php';
 
     <header class="page-head">
       <p class="tag label-torn">Espace membre</p>
-      <h1 class="title-poster">Devenir membre</h1>
+      <h1 class="title-poster">Entre nous</h1>
       <span class="brush" aria-hidden="true"></span>
       <p class="page-intro">
-        Être membre, c'est soutenir La Galerie et avoir son mot à dire sur ce qu'elle devient.
-        Pas besoin d'être bénévole&nbsp;: chaque adhésion aide le lieu à exister.
+        Tu fais vivre La Galerie&nbsp;: ici, tout ce qu'il te faut pour tes soirées,
+        les réunions et le fonctionnement de l'association.
+        Pas encore bénévole&nbsp;? <a href="association.php#benevoles">C'est par ici</a>.
       </p>
     </header>
 
+    <!-- ========== CRÉNEAUX ========== -->
     <section class="page-section split">
       <div class="prose">
-        <h2 class="title-brush">Pourquoi adhérer</h2>
-        <ul>
-          <li><strong>Faire vivre le lieu</strong>&nbsp;: les cotisations aident à payer le loyer et le matériel.</li>
-          <li><strong>Participer aux décisions</strong>&nbsp;: les membres votent à l'assemblée générale.</li>
-          <li><strong>Être au courant</strong>&nbsp;: <mark class="a-completer">invitations aux réunions, informations réservées aux membres…</mark></li>
-        </ul>
-
-        <h3>Comment adhérer</h3>
+        <h2 class="title-brush">Tes créneaux</h2>
         <ol class="steps">
-          <li><div><strong>Passe au bar ou écris-nous</strong>Avec ton nom et ton adresse e-mail.</div></li>
-          <li><div><strong>Paie ta cotisation</strong><mark class="a-completer">Sur place, ou par virement (coordonnées ci-contre).</mark></div></li>
-          <li><div><strong>Bienvenue&nbsp;!</strong>Tu es membre pour l'année en cours.</div></li>
+          <li><div><strong>Consulte le planning</strong><mark class="a-completer">Les soirées à couvrir sont sur [outil de planning]&nbsp;: lien ci-contre.</mark></div></li>
+          <li><div><strong>Inscris-toi</strong>Choisis les soirées qui te conviennent, à ton rythme.</div></li>
+          <li><div><strong>Un empêchement&nbsp;?</strong><mark class="a-completer">Préviens le plus tôt possible sur [le groupe des bénévoles] pour trouver quelqu'un.</mark></div></li>
         </ol>
-        <p><a href="contact.php?sujet=Adh%C3%A9sion" class="btn btn-red label-torn">Je veux adhérer</a></p>
+        <p><a href="evenements.php">Voir l'agenda des événements</a></p>
       </div>
 
       <aside class="card-wrap">
         <div class="aside-card paper torn-both">
-          <h2 class="title-rye">Cotisation annuelle</h2>
-          <p><mark class="a-completer">Normal&nbsp;: [montant] CHF</mark></p>
-          <p><mark class="a-completer">Réduit (étudiant·es, sans revenu…)&nbsp;: [montant] CHF</mark></p>
-          <p><mark class="a-completer">Soutien&nbsp;: dès [montant] CHF</mark></p>
-          <h3 class="title-rye">Par virement</h3>
-          <p>
-            Association La Galerie<br>
-            13 rue de l'Industrie, 1201 Genève<br>
-            <mark class="a-completer">IBAN&nbsp;: CH.. .... .... .... .... .</mark><br>
-            Communication&nbsp;: «&nbsp;Cotisation + ton nom&nbsp;»
-          </p>
+          <h2 class="title-rye">Liens utiles</h2>
+          <ul class="aside-list">
+            <li><mark class="a-completer">Planning des permanences&nbsp;: [lien]</mark></li>
+            <li><mark class="a-completer">Groupe des bénévoles&nbsp;: [Signal / WhatsApp…]</mark></li>
+            <li><mark class="a-completer">Dossier partagé (kDrive)&nbsp;: [lien]</mark></li>
+            <li><mark class="a-completer">Proposer un événement&nbsp;: [formulaire / personne à contacter]</mark></li>
+          </ul>
         </div>
       </aside>
     </section>
 
+    <!-- ========== PRATIQUE ========== -->
     <section class="page-section">
-      <h2 class="title-brush">Documents de l'association</h2>
-      <p class="section-lead">Pour les membres et toutes les personnes curieuses de savoir comment fonctionne La Galerie.</p>
+      <h2 class="title-brush">Au bar, en pratique</h2>
+      <p class="section-lead">Les aide-mémoire pour que chaque soirée se passe bien, même la première.</p>
       <div class="cards">
         <div class="card-wrap">
           <article class="card paper torn-both">
-            <h3>Statuts</h3>
-            <p>Les règles de fonctionnement de l'association.</p>
-            <p><mark class="a-completer">Lien vers le PDF à ajouter</mark></p>
+            <h3>Ouverture</h3>
+            <p><mark class="a-completer">Clés, lumières, caisse, frigos… [aide-mémoire ou lien vers le PDF]</mark></p>
+          </article>
+        </div>
+        <div class="card-wrap">
+          <article class="card paper torn-both">
+            <h3>Fermeture</h3>
+            <p><mark class="a-completer">Comptage de la caisse, rangement, poubelles… [aide-mémoire]</mark></p>
+          </article>
+        </div>
+        <div class="card-wrap">
+          <article class="card paper torn-both">
+            <h3>En cas de souci</h3>
+            <p><mark class="a-completer">Qui appeler&nbsp;: voir la liste affichée au bar.</mark></p>
+            <p>Urgences&nbsp;: 144 (ambulance), 117 (police), 118 (pompiers).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VIE DE L'ASSOCIATION ========== -->
+    <section class="page-section">
+      <h2 class="title-brush">La vie de l'association</h2>
+      <p class="section-lead">Être membre, c'est aussi décider ensemble de ce que devient La Galerie.</p>
+      <div class="cards">
+        <div class="card-wrap">
+          <article class="card paper torn-both">
+            <h3>Réunions de bénévoles</h3>
+            <p><mark class="a-completer">[Fréquence, jour, heure]. Ouvertes à tous les membres.</mark></p>
           </article>
         </div>
         <div class="card-wrap">
           <article class="card paper torn-both">
             <h3>Assemblée générale</h3>
-            <p><mark class="a-completer">Prochaine AG&nbsp;: [date]. Les procès-verbaux des AG précédentes sont disponibles sur demande.</mark></p>
+            <p><mark class="a-completer">Prochaine AG&nbsp;: [date]. Les procès-verbaux sont disponibles sur demande.</mark></p>
           </article>
         </div>
         <div class="card-wrap">
           <article class="card paper torn-both">
-            <h3>Charte</h3>
-            <p>Les valeurs que partagent membres, bénévoles et public.</p>
+            <h3>Statuts et charte</h3>
+            <p><mark class="a-completer">Statuts&nbsp;: lien vers le PDF à ajouter.</mark></p>
             <p><a href="association.php#charte">Lire la charte</a></p>
           </article>
         </div>
       </div>
+    </section>
+
+    <section class="page-section prose">
+      <p>
+        Une question, une idée, envie de changer de rôle&nbsp;?
+        <a href="contact.php?sujet=Espace%20membre">Écris-nous</a>, ou parles-en à la prochaine réunion.
+      </p>
     </section>
 
   </main>
